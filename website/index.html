@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether AI — Multimodal Intelligence Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-orb" aria-hidden="true"></span>
+        <div>
+          <span class="brand-title">Aether AI</span>
+          <span class="brand-sub">Multimodal Studio</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#studios">Studios</a>
+        <a href="#live-chat">AI Workspace</a>
+        <a href="#scene-3d">3D Studio</a>
+        <a href="#arcade">Aether Pulse</a>
+      </nav>
+      <a href="#live-chat" class="btn btn-primary btn-sm">Launch Workspace</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill">Powered by Gemini Multi-Model &amp; Cloud Sync</div>
+          <h1>One workspace for reasoning, vision, voice, 3D &amp; play.</h1>
+          <p class="lead">
+            Aether AI brings together multi-tier Gemini intelligence (Flash-Lite, Flash, Argon),
+            Google Search Grounding, Nano Banana 2.1 image creation, voice conversations,
+            interactive 3D scenes, and the Aether Pulse arcade.
+          </p>
+          <div class="hero-actions">
+            <a href="#live-chat" class="btn btn-primary">Try Web Workspace</a>
+            <a href="#arcade" class="btn btn-outline">Play Aether Pulse</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <strong>3 Tiers</strong>
+              <span>Fast, Balanced &amp; Deep Reason</span>
+            </div>
+            <div>
+              <strong>6 Studios</strong>
+              <span>Chat, Image, Voice, Places, 3D, Game</span>
+            </div>
+            <div>
+              <strong>Cloud Sync</strong>
+              <span>Google Sign-In + Firestore</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="orb-showcase">
+            <div class="orb-ring ring-1"></div>
+            <div class="orb-ring ring-2"></div>
+            <div class="orb-core"></div>
+            <div class="orb-caption">
+              <span class="mono">AETHER CORE // ONLINE</span>
+              <small>Interactive Web Companion</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="studios" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">ECOSYSTEM</span>
+          <h2>Every AI Studio in One Place</h2>
+          <p>Explore the full suite built into the Aether AI Android app and companion web studios below.</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-tag">CHAT &amp; GROUNDING</div>
+            <h3>Multi-Model AI Workspace</h3>
+            <p>Switch seamlessly between <code>gemini-3.5-flash-lite</code>, <code>gemini-3.8-flash</code>, and <code>gemini-4-argon</code> with live Google Search web citations, custom personas, and saved insights.</p>
+          </article>
+          <article class="card">
+            <div class="card-tag">IMAGE LAB</div>
+            <h3>Nano Banana 2.1 Studio</h3>
+            <p>Generate 1K artwork across 1:1, 16:9, 9:16, and 4:3 aspect ratios or upload any photo for instruction-driven AI editing and instant remixing.</p>
+          </article>
+          <article class="card">
+            <div class="card-tag">VOICE &amp; AUDIO</div>
+            <h3>Hands-Free Voice Lab</h3>
+            <p>Speak naturally for real-time voice conversation turns with spoken replies or record audio clips for punctuated AI transcription.</p>
+          </article>
+          <article class="card">
+            <div class="card-tag">PLACES &amp; SEARCH</div>
+            <h3>Grounded Place Discovery</h3>
+            <p>Discover real restaurants, landmarks, and neighborhoods backed by live Google Search grounding and one-tap Google Maps navigation.</p>
+          </article>
+          <article class="card">
+            <div class="card-tag">INTERACTIVE 3D</div>
+            <h3>Real-Time 3D Studio</h3>
+            <p>Inspect multi-part procedural 3D scenes—Quantum Core, Orbital Probe, and Aether Prism—with touch/mouse orbit, zoom, and wireframe controls.</p>
+          </article>
+          <article class="card">
+            <div class="card-tag">ARCADE</div>
+            <h3>Aether Pulse Defense</h3>
+            <p>Deflect incoming waves around your energy core at 60 FPS, charge pulse shockwaves, and sync your best scores to the cloud.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="live-chat" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">WEB WORKSPACE</span>
+          <h2>Live Gemini Chat in Your Browser</h2>
+          <p>Connect your own Gemini API key (kept strictly in browser memory for this session—never saved or hardcoded) to chat live right here on the website.</p>
+        </div>
+
+        <div class="workspace-shell">
+          <div class="workspace-controls">
+            <div class="field-group">
+              <label for="apiKeyInput">Gemini API Key (Session Only)</label>
+              <input id="apiKeyInput" type="password" placeholder="Paste AIza... key to enable live chat" autocomplete="off" />
+            </div>
+            <div class="field-group">
+              <label for="modeSelect">Cognitive Mode</label>
+              <select id="modeSelect">
+                <option value="CORE">Aether Core (All-Purpose)</option>
+                <option value="ARCHITECT">Code Architect (Engineering)</option>
+                <option value="STRATEGIST">Deep Strategist (Reasoning)</option>
+                <option value="CREATIVE">Creative Studio (Ideation)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="modelSelect">Model Tier</label>
+              <select id="modelSelect">
+                <option value="gemini-2.5-flash">Fast / Balanced</option>
+                <option value="gemini-2.5-pro">Deep Reasoning</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="chatLog" class="chat-log" aria-live="polite">
+            <div class="chat-empty">
+              Enter your Gemini API key above and send a prompt below to start a live conversation.
+            </div>
+          </div>
+
+          <form id="chatForm" class="chat-composer">
+            <input id="promptInput" type="text" placeholder="Ask Aether anything..." required />
+            <button type="submit" id="sendBtn" class="btn btn-primary">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="scene-3d" class="section">
+      <div class="container">
+        <div class="studio-split">
+          <div class="studio-info">
+            <span class="eyebrow">3D STUDIO</span>
+            <h2>Interactive Web 3D Viewport</h2>
+            <p>Drag across the canvas to orbit the 3D scene, scroll to zoom, toggle wireframe geometry, or switch procedural models.</p>
+            <div class="chip-row" role="group" aria-label="3D model presets">
+              <button class="chip active" data-preset="CORE">Quantum Core</button>
+              <button class="chip" data-preset="SATELLITE">Orbital Probe</button>
+              <button class="chip" data-preset="PRISM">Aether Prism</button>
+            </div>
+            <div class="chip-row">
+              <button id="toggleRotateBtn" class="btn btn-outline btn-sm">Pause Orbit</button>
+              <button id="toggleWireframeBtn" class="btn btn-outline btn-sm">Wireframe: Off</button>
+              <button id="reset3dBtn" class="btn btn-outline btn-sm">Reset Camera</button>
+            </div>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="scene3dCanvas" width="640" height="420"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="arcade" class="section section-alt">
+      <div class="container">
+        <div class="studio-split reverse">
+          <div class="canvas-frame">
+            <canvas id="arcadeCanvas" width="640" height="440"></canvas>
+            <div id="arcadeOverlay" class="arcade-overlay">
+              <h3 id="arcadeOverlayTitle">AETHER PULSE</h3>
+              <p id="arcadeOverlayDesc">Move your mouse or drag inside the arena to aim your orbital shield. Press Space or click Pulse when charged.</p>
+              <button id="arcadeStartBtn" class="btn btn-primary">Launch Arena</button>
+            </div>
+          </div>
+          <div class="studio-info">
+            <span class="eyebrow">PLAYABLE ARCADE</span>
+            <h2>Aether Pulse</h2>
+            <p>Defend the central core at 60 FPS with Web Audio API procedural sound effects, wave escalation, and charged pulse shockwaves.</p>
+            <div class="hud-grid">
+              <div class="hud-box">
+                <span>SCORE</span>
+                <strong id="hudScore">0</strong>
+              </div>
+              <div class="hud-box">
+                <span>WAVE</span>
+                <strong id="hudWave">W1</strong>
+              </div>
+              <div class="hud-box">
+                <span>CORE</span>
+                <strong id="hudLives">♥♥♥</strong>
+              </div>
+              <div class="hud-box">
+                <span>BEST</span>
+                <strong id="hudBest">0</strong>
+              </div>
+            </div>
+            <div class="chip-row">
+              <button id="pulseBtn" class="btn btn-primary btn-sm" disabled>Pulse Ready (100%)</button>
+              <button id="muteBtn" class="btn btn-outline btn-sm">SFX: On</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Aether AI — Web Companion &amp; Studio</span>
+      <span class="mono">Exportable static site (HTML / CSS / JS)</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
