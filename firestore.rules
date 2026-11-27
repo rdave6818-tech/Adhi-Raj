@@ -1,0 +1,163 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidConversation(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.modeName is string && data.modeName.size() >= 1 && data.modeName.size() <= 40 &&
+             data.personaId is string && data.personaId.size() >= 1 && data.personaId.size() <= 128 &&
+             data.pinned is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidMessage(data, userId, conversationId) {
+      return data.userId is string && data.userId == userId &&
+             data.conversationId is string && data.conversationId == conversationId &&
+             data.role in ['user', 'assistant'] &&
+             data.content is string && data.content.size() <= 32000 &&
+             data.thinkingTrace is string && data.thinkingTrace.size() <= 16000 &&
+             (!('imageUri' in data) || (data.imageUri is string && data.imageUri.size() <= 1024)) &&
+             data.modeName is string && data.modeName.size() >= 1 && data.modeName.size() <= 40 &&
+             data.reasoningDepth is string && data.reasoningDepth.size() >= 1 && data.reasoningDepth.size() <= 40 &&
+             data.bookmarked is bool &&
+             data.followUpSuggestions is list && data.followUpSuggestions.size() <= 6 &&
+             (data.followUpSuggestions.size() == 0 || (data.followUpSuggestions[0] is string && data.followUpSuggestions[0].size() <= 160)) &&
+             data.groundingSources is list && data.groundingSources.size() <= 10 &&
+             (data.groundingSources.size() == 0 || (data.groundingSources[0] is string && data.groundingSources[0].size() <= 512)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidPersona(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 60 &&
+             data.roleTag is string && data.roleTag.size() >= 1 && data.roleTag.size() <= 40 &&
+             data.systemPrompt is string && data.systemPrompt.size() >= 1 && data.systemPrompt.size() <= 2000 &&
+             data.preferredModeName is string && data.preferredModeName.size() >= 1 && data.preferredModeName.size() <= 40 &&
+             data.custom is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidSavedInsight(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.conversationId is string && data.conversationId.size() >= 1 && data.conversationId.size() <= 128 &&
+             data.messageId is string && data.messageId.size() >= 1 && data.messageId.size() <= 128 &&
+             data.content is string && data.content.size() >= 1 && data.content.size() <= 32000 &&
+             data.modeName is string && data.modeName.size() >= 1 && data.modeName.size() <= 40 &&
+             data.reasoningDepth is string && data.reasoningDepth.size() >= 1 && data.reasoningDepth.size() <= 40 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isValidGameScore(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.gameMode is string && data.gameMode.size() >= 1 && data.gameMode.size() <= 40 &&
+             data.score is int && data.score >= 0 && data.score <= 10000000 &&
+             data.wave is int && data.wave >= 1 && data.wave <= 999 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    match /users/{userId}/conversations/{conversationId} {
+      allow get: if isOwner(userId) && isValidId(conversationId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+                       isValidId(conversationId) &&
+                       incoming().keys().hasAll(['userId', 'title', 'modeName', 'personaId', 'pinned', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'title', 'modeName', 'personaId', 'pinned', 'createdAt', 'updatedAt']) &&
+                       isValidConversation(incoming(), userId);
+      allow update: if isOwner(userId) &&
+                       isValidId(conversationId) &&
+                       isValidConversation(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['title', 'modeName', 'personaId', 'pinned', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(conversationId);
+
+      match /messages/{messageId} {
+        allow get: if isOwner(userId) && isValidId(conversationId) && isValidId(messageId);
+        allow list: if isOwner(userId) && isValidId(conversationId);
+        allow create: if isOwner(userId) &&
+                         isValidId(conversationId) &&
+                         isValidId(messageId) &&
+                         incoming().keys().hasAll(['userId', 'conversationId', 'role', 'content', 'thinkingTrace', 'modeName', 'reasoningDepth', 'bookmarked', 'followUpSuggestions', 'groundingSources', 'createdAt']) &&
+                         incoming().keys().hasOnly(['userId', 'conversationId', 'role', 'content', 'thinkingTrace', 'imageUri', 'modeName', 'reasoningDepth', 'bookmarked', 'followUpSuggestions', 'groundingSources', 'createdAt']) &&
+                         isValidMessage(incoming(), userId, conversationId);
+        allow update: if isOwner(userId) &&
+                         isValidId(conversationId) &&
+                         isValidId(messageId) &&
+                         isValidMessage(incoming(), userId, conversationId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().conversationId == existing().conversationId &&
+                         incoming().role == existing().role &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['bookmarked', 'content', 'thinkingTrace', 'followUpSuggestions', 'groundingSources']);
+        allow delete: if isOwner(userId) && isValidId(conversationId) && isValidId(messageId);
+      }
+    }
+
+    match /users/{userId}/personas/{personaId} {
+      allow get: if isOwner(userId) && isValidId(personaId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+                       isValidId(personaId) &&
+                       incoming().keys().hasAll(['userId', 'name', 'roleTag', 'systemPrompt', 'preferredModeName', 'custom', 'createdAt']) &&
+                       incoming().keys().hasOnly(['userId', 'name', 'roleTag', 'systemPrompt', 'preferredModeName', 'custom', 'createdAt']) &&
+                       isValidPersona(incoming(), userId);
+      allow update: if isOwner(userId) &&
+                       isValidId(personaId) &&
+                       isValidPersona(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().custom == existing().custom &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['name', 'roleTag', 'systemPrompt', 'preferredModeName']);
+      allow delete: if isOwner(userId) && isValidId(personaId);
+    }
+
+    match /users/{userId}/saved_insights/{insightId} {
+      allow get: if isOwner(userId) && isValidId(insightId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+                       isValidId(insightId) &&
+                       incoming().keys().hasAll(['userId', 'conversationId', 'messageId', 'content', 'modeName', 'reasoningDepth', 'createdAt']) &&
+                       incoming().keys().hasOnly(['userId', 'conversationId', 'messageId', 'content', 'modeName', 'reasoningDepth', 'createdAt']) &&
+                       isValidSavedInsight(incoming(), userId);
+      allow delete: if isOwner(userId) && isValidId(insightId);
+    }
+
+    match /users/{userId}/game_scores/{scoreId} {
+      allow get: if isOwner(userId) && isValidId(scoreId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+                       isValidId(scoreId) &&
+                       incoming().keys().hasAll(['userId', 'gameMode', 'score', 'wave', 'createdAt']) &&
+                       incoming().keys().hasOnly(['userId', 'gameMode', 'score', 'wave', 'createdAt']) &&
+                       isValidGameScore(incoming(), userId);
+      allow delete: if isOwner(userId) && isValidId(scoreId);
+    }
+  }
+}

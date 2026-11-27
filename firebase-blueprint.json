@@ -1,0 +1,277 @@
+{
+  "entities": {
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A user-owned AI conversation thread.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Thread title."
+        },
+        "modeName": {
+          "type": "string",
+          "description": "Active CognitiveMode enum name."
+        },
+        "personaId": {
+          "type": "string",
+          "description": "Selected AI persona ID."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the conversation is pinned."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "modeName",
+        "personaId",
+        "pinned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single user or assistant message in a conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "Parent conversation ID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"],
+          "description": "Message sender role."
+        },
+        "content": {
+          "type": "string",
+          "description": "Markdown text content."
+        },
+        "thinkingTrace": {
+          "type": "string",
+          "description": "Reasoning steps for deep thinking responses."
+        },
+        "imageUri": {
+          "type": "string",
+          "description": "Optional attached local image URI."
+        },
+        "modeName": {
+          "type": "string",
+          "description": "CognitiveMode used for this message."
+        },
+        "reasoningDepth": {
+          "type": "string",
+          "description": "ReasoningDepth used for this message."
+        },
+        "bookmarked": {
+          "type": "boolean",
+          "description": "Whether this message is saved to Insights."
+        },
+        "followUpSuggestions": {
+          "type": "array",
+          "description": "Suggested follow-up prompts."
+        },
+        "groundingSources": {
+          "type": "array",
+          "description": "Google Search grounding titles or URLs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "conversationId",
+        "role",
+        "content",
+        "thinkingTrace",
+        "modeName",
+        "reasoningDepth",
+        "bookmarked",
+        "followUpSuggestions",
+        "groundingSources",
+        "createdAt"
+      ]
+    },
+    "Persona": {
+      "title": "Persona",
+      "description": "A specialist AI agent persona.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name."
+        },
+        "roleTag": {
+          "type": "string",
+          "description": "Short specialty badge."
+        },
+        "systemPrompt": {
+          "type": "string",
+          "description": "System instruction prompt."
+        },
+        "preferredModeName": {
+          "type": "string",
+          "description": "Preferred CognitiveMode name."
+        },
+        "custom": {
+          "type": "boolean",
+          "description": "Whether created by the user."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "roleTag",
+        "systemPrompt",
+        "preferredModeName",
+        "custom",
+        "createdAt"
+      ]
+    },
+    "SavedInsight": {
+      "title": "SavedInsight",
+      "description": "A bookmarked AI response snapshot.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "Originating conversation ID."
+        },
+        "messageId": {
+          "type": "string",
+          "description": "Originating message ID."
+        },
+        "content": {
+          "type": "string",
+          "description": "Bookmarked message content."
+        },
+        "modeName": {
+          "type": "string",
+          "description": "CognitiveMode name."
+        },
+        "reasoningDepth": {
+          "type": "string",
+          "description": "ReasoningDepth name."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "conversationId",
+        "messageId",
+        "content",
+        "modeName",
+        "reasoningDepth",
+        "createdAt"
+      ]
+    },
+    "GameScore": {
+      "title": "GameScore",
+      "description": "An Aether Pulse arcade run record.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "gameMode": {
+          "type": "string",
+          "description": "Arcade mode name."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Final run score."
+        },
+        "wave": {
+          "type": "integer",
+          "description": "Highest wave reached."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "gameMode",
+        "score",
+        "wave",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": {
+        "$ref": "#/entities/Conversation"
+      },
+      "description": "User-owned conversation threads."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/ChatMessage"
+      },
+      "description": "Messages belonging to a user's conversation."
+    },
+    "/users/{userId}/personas/{personaId}": {
+      "schema": {
+        "$ref": "#/entities/Persona"
+      },
+      "description": "User-owned custom AI personas."
+    },
+    "/users/{userId}/saved_insights/{insightId}": {
+      "schema": {
+        "$ref": "#/entities/SavedInsight"
+      },
+      "description": "User-owned bookmarked AI insights."
+    },
+    "/users/{userId}/game_scores/{scoreId}": {
+      "schema": {
+        "$ref": "#/entities/GameScore"
+      },
+      "description": "User-owned arcade high scores."
+    }
+  }
+}

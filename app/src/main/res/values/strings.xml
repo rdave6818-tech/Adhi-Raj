@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Aether AI</string>
+    <string name="demo_notice_banner">Demo Preview Mode • Live Gemini AI requires Firebase</string>
+    <string name="demo_notice_chip">Preview Response (Firebase Required)</string>
+    <string name="new_chat">New Chat</string>
+    <string name="search_threads">Search conversations</string>
+    <string name="composer_placeholder">Ask Aether anything…</string>
+    <string name="attach_image_cd">Attach image from gallery</string>
+    <string name="voice_input_cd">Voice input</string>
+    <string name="send_message_cd">Send message</string>
+    <string name="stop_streaming_cd">Stop generating</string>
+    <string name="copy_code">Copy</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+    <string name="voice_not_available">Voice recognition is not available on this device</string>
+</resources>
